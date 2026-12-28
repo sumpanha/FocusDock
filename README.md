@@ -7,6 +7,29 @@
 
 ---
 
+## Quick Install
+
+### Linux & macOS (One Command)
+```bash
+curl -fsSL https://raw.githubusercontent.com/sumpanha/FocusDock/main/scripts/install.sh | bash
+```
+- Downloads the latest prebuilt release automatically (`.AppImage` + desktop launcher on Linux, `.dmg` on macOS Apple Silicon & Intel), or falls back to building locally from source if no release is published yet.
+- After installing on Linux, launch **FocusDock** from your application menu or run `focusdock` in your terminal.
+- To force a local source build: `curl -fsSL https://raw.githubusercontent.com/sumpanha/FocusDock/main/scripts/install.sh | bash -s -- --from-source`
+
+### Windows (PowerShell)
+```powershell
+irm https://raw.githubusercontent.com/sumpanha/FocusDock/main/scripts/install.ps1 | iex
+```
+
+### Uninstall (Linux & macOS)
+```bash
+curl -fsSL https://raw.githubusercontent.com/sumpanha/FocusDock/main/scripts/uninstall.sh | bash
+```
+*(Pass `--purge` via `bash -s -- --purge` if you also want to delete your local SQLite focus history.)*
+
+---
+
 ## Features
 
 ### Focus Timer & System Tray
