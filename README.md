@@ -92,6 +92,7 @@ FocusDock/
 │       ├── commands.rs         # Modular #[tauri::command] IPC endpoints
 │       ├── lib.rs              # App state, startup recovery & Tauri builder
 │       └── main.rs             # Binary entry point
+├── scripts/                    # One-line installers (install.sh, install.ps1, uninstall.sh)
 └── .github/workflows/          # CI verification & multi-OS Tauri releases
 ```
 
@@ -139,7 +140,14 @@ cd src-tauri && cargo check && cargo test
 
 ## Releases
 
-Pushing a version tag matching `v*` (e.g., `git tag v0.1.0 && git push origin v0.1.0`) triggers `.github/workflows/release.yml`, which uses `tauri-apps/tauri-action` to build and attach native installers:
+Pushing a version tag matching `v*` automatically triggers `.github/workflows/release.yml` using `tauri-apps/tauri-action` to build and publish native installers so users can install via the one-line scripts **without needing Rust or Node.js**:
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+Published installers attached to each release:
 - **Windows**: `.msi` and `.exe` (NSIS)
 - **macOS**: `.dmg` for Apple Silicon (`aarch64`) and Intel (`x86_64`)
 - **Linux**: `.AppImage` and `.deb`
